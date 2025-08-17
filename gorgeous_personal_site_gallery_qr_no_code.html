@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Gorgeous Personal Site</title>
+  <meta name="description" content="A no-code personal site with photo gallery and social QR wall. Edit text and images on-page and download your version." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html{scroll-behavior:smooth}
+    [contenteditable="true"]:focus{outline:2px dashed #94a3b8; outline-offset:4px}
+    .editing .edit-hint{display:inline}
+    .edit-hint{display:none}
+    .glass{backdrop-filter: blur(10px); background: rgba(255,255,255,.6)}
+  </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-50 via-white to-pink-50 text-gray-800">
+  <!-- Toolbar -->
+  <div class="sticky top-0 z-50 glass border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <button id="toggleEdit" class="rounded-2xl border px-4 py-2 text-sm font-medium">Enable Edit Mode</button>
+      <button id="heroImgBtn" class="rounded-2xl border px-4 py-2 text-sm" disabled>Replace Hero BG</button>
+      <button id="avatarImgBtn" class="rounded-2xl border px-4 py-2 text-sm" disabled>Replace Profile</button>
+      <button id="addPhotoBtn" class="rounded-2xl border px-4 py-2 text-sm" disabled>Add Photo</button>
+      <button id="downloadBtn" class="rounded-2xl border px-4 py-2 text-sm" disabled>Download Your Site</button>
+      <span class="text-xs text-gray-600 ml-auto">Tip: Edit → change text & images → Download.</span>
+    </div>
+  </div>
+  <input id="filePicker" type="file" accept="image/*" class="hidden" />
+
+  <!-- HERO -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop" class="h-full w-full object-cover" alt="Background"/>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-transparent"></div>
+      <div class="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-pink-400/30 blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-indigo-400/30 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-[auto,1fr] gap-8 items-center">
+      <div class="relative">
+        <img id="avatarImg" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=600&auto=format&fit=crop" class="h-40 w-40 md:h-48 md:w-48 rounded-3xl object-cover ring-4 ring-white/70 shadow-xl" alt="Profile"/>
+        <div class="text-xs text-white/80 mt-2"><span class="edit-hint">(Use toolbar to replace)</span></div>
+      </div>
+      <div class="text-white drop-shadow-[0_1px_0_rgba(0,0,0,0.2)]">
+        <h1 id="siteName" contenteditable="false" class="text-4xl md:text-6xl font-bold tracking-tight">Your Name</h1>
+        <p id="tagline" contenteditable="false" class="mt-3 text-xl md:text-2xl text-white/90">Student • Volunteer • Entrepreneur</p>
+        <p id="intro" contenteditable="false" class="mt-5 max-w-2xl text-white/90">Write a short intro about who you are, what you do, and what you love. Make it friendly and concise.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#gallery" class="inline-flex rounded-2xl bg-white/90 px-5 py-3 text-gray-900 font-medium shadow hover:bg-white">See Photo Gallery</a>
+          <a href="#qr" class="inline-flex rounded-2xl bg-black/50 px-5 py-3 text-white font-medium border border-white/30">My Social QR</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- QUICK LINKS -->
+  <section class="py-10">
+    <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a class="rounded-3xl border bg-white p-5 shadow-sm hover:shadow group" href="#about">
+        <div class="text-sm text-gray-500">About</div>
+        <div class="text-lg font-semibold group-hover:underline">Know Me</div>
+      </a>
+      <a class="rounded-3xl border bg-white p-5 shadow-sm hover:shadow group" href="#gallery">
+        <div class="text-sm text-gray-500">Photos</div>
+        <div class="text-lg font-semibold group-hover:underline">My Collection</div>
+      </a>
+      <a class="rounded-3xl border bg-white p-5 shadow-sm hover:shadow group" href="#qr">
+        <div class="text-sm text-gray-500">Social</div>
+        <div class="text-lg font-semibold group-hover:underline">QR Wall</div>
+      </a>
+      <a class="rounded-3xl border bg-white p-5 shadow-sm hover:shadow group" href="#contact">
+        <div class="text-sm text-gray-500">Contact</div>
+        <div class="text-lg font-semibold group-hover:underline">Say Hello</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-start">
+      <div class="rounded-3xl border bg-white/80 p-6 shadow-sm">
+        <h2 class="text-2xl font-semibold">About Me</h2>
+        <p id="aboutText" contenteditable="false" class="mt-3 text-gray-700">I’m a motivated learner and community volunteer (RCY). Completed HSC, finished a computer course, active in social initiatives, and run an online business. I love building useful things and helping people.</p>
+        <ul class="mt-4 space-y-2 text-gray-700">
+          <li contenteditable="false">✅ RCY volunteer — certified</li>
+          <li contenteditable="false">✅ Computer course — certified</li>
+          <li contenteditable="false">✅ Social activities with multiple certificates</li>
+          <li contenteditable="false">✅ Run an online business</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="aspect-[4/3] rounded-2xl bg-white/70 border grid place-items-center text-gray-400 shadow-inner">Add any extra image</div>
+        <div class="aspect-[4/3] rounded-2xl bg-white/70 border grid place-items-center text-gray-400 shadow-inner">Add any extra image</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="py-16 bg-white/60">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold">Photo Gallery</h2>
+          <p class="text-gray-600">Keep your favorite photos here. Add more with the button.</p>
+        </div>
+        <button id="bulkReplaceBtn" class="rounded-2xl border px-3 py-2 text-sm" disabled>Replace All (Zip)</button>
+      </div>
+
+      <div id="galleryGrid" class="mt-8 columns-1 sm:columns-2 lg:columns-3 gap-4 [column-fill:_balance]"></div>
+
+      <!-- Hidden card template -->
+      <template id="photoCardTpl">
+        <figure class="mb-4 break-inside-avoid rounded-2xl overflow-hidden border bg-white shadow-sm">
+          <img class="w-full h-auto block" alt="Photo"/>
+          <figcaption contenteditable="false" class="p-3 text-sm text-gray-700">Caption here</figcaption>
+          <div class="p-3 pt-0 text-xs text-gray-500"><span class="edit-hint">(Click image to replace in Edit mode)</span></div>
+        </figure>
+      </template>
+    </div>
+  </section>
+
+  <!-- QR WALL -->
+  <section id="qr" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-semibold">Social QR Wall</h2>
+      <p class="text-gray-600">Keep QR codes of your social accounts for quick sharing. Click on the QR to replace with your own.</p>
+
+      <div id="qrGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Each card: platform name, username, QR image placeholder, link button -->
+        <div class="rounded-3xl border bg-white p-4 shadow-sm">
+          <div class="text-sm text-gray-500">Instagram</div>
+          <div class="font-semibold" contenteditable="false">@yourhandle</div>
+          <div class="mt-3 aspect-square bg-gray-100 grid place-items-center rounded-2xl overflow-hidden cursor-pointer">
+            <img class="h-full w-full object-contain" alt="Instagram QR" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://instagram.com/yourhandle"/>
+          </div>
+          <a href="#" contenteditable="false" class="mt-3 inline-flex rounded-xl border px-3 py-2 text-sm">Visit</a>
+        </div>
+        <div class="rounded-3xl border bg-white p-4 shadow-sm">
+          <div class="text-sm text-gray-500">Facebook</div>
+          <div class="font-semibold" contenteditable="false">/yourprofile</div>
+          <div class="mt-3 aspect-square bg-gray-100 grid place-items-center rounded-2xl overflow-hidden cursor-pointer">
+            <img class="h-full w-full object-contain" alt="Facebook QR" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://facebook.com/yourprofile"/>
+          </div>
+          <a href="#" contenteditable="false" class="mt-3 inline-flex rounded-xl border px-3 py-2 text-sm">Visit</a>
+        </div>
+        <div class="rounded-3xl border bg-white p-4 shadow-sm">
+          <div class="text-sm text-gray-500">LinkedIn</div>
+          <div class="font-semibold" contenteditable="false">in/yourname</div>
+          <div class="mt-3 aspect-square bg-gray-100 grid place-items-center rounded-2xl overflow-hidden cursor-pointer">
+            <img class="h-full w-full object-contain" alt="LinkedIn QR" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://linkedin.com/in/yourname"/>
+          </div>
+          <a href="#" contenteditable="false" class="mt-3 inline-flex rounded-xl border px-3 py-2 text-sm">Visit</a>
+        </div>
+        <div class="rounded-3xl border bg-white p-4 shadow-sm">
+          <div class="text-sm text-gray-500">WhatsApp</div>
+          <div class="font-semibold" contenteditable="false">+8801XXXXXXXXX</div>
+          <div class="mt-3 aspect-square bg-gray-100 grid place-items-center rounded-2xl overflow-hidden cursor-pointer">
+            <img class="h-full w-full object-contain" alt="WhatsApp QR" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://wa.me/8801XXXXXXXXX"/>
+          </div>
+          <a href="#" contenteditable="false" class="mt-3 inline-flex rounded-xl border px-3 py-2 text-sm">Chat</a>
+        </div>
+      </div>
+      <div class="mt-4 text-xs text-gray-500">Note: The default QRs use a free public API. You can also click a QR image in Edit mode to replace with your own QR image from your device.</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-16 bg-white/60">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8">
+      <div class="rounded-3xl border bg-white p-6 shadow-sm">
+        <h2 class="text-2xl font-semibold">Contact</h2>
+        <p class="text-gray-600 mt-2">Update your preferred contact methods below.</p>
+        <ul class="mt-4 space-y-1 text-gray-700">
+          <li><strong>Email:</strong> <span id="email" contenteditable="false">you@example.com</span></li>
+          <li><strong>Phone:</strong> <span id="phone" contenteditable="false">+8801XXXXXXXXX</span></li>
+          <li><strong>Location:</strong> <span id="location" contenteditable="false">Chattogram, Bangladesh</span></li>
+        </ul>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="#" contenteditable="false" class="inline-flex rounded-2xl border px-4 py-2 text-sm">Instagram</a>
+          <a href="#" contenteditable="false" class="inline-flex rounded-2xl border px-4 py-2 text-sm">Facebook</a>
+          <a href="#" contenteditable="false" class="inline-flex rounded-2xl border px-4 py-2 text-sm">LinkedIn</a>
+        </div>
+      </div>
+      <div class="rounded-3xl border bg-white p-6 shadow-sm">
+        <p class="text-gray-600">Embed a Google Form or Typeform here later. For now, use the contact info on the left.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 border-t bg-white/70">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-600">© <span id="year"></span> <span id="footerName" contenteditable="false">Your Name</span>. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-sm text-gray-600">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#qr">QR</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const toggleBtn = document.getElementById('toggleEdit');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const addPhotoBtn = document.getElementById('addPhotoBtn');
+    const heroImgBtn = document.getElementById('heroImgBtn');
+    const avatarImgBtn = document.getElementById('avatarImgBtn');
+    const filePicker = document.getElementById('filePicker');
+
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // EDIT MODE
+    let editing = false;
+    function setEditable(state){
+      editing = state;
+      body.classList.toggle('editing', state);
+      toggleBtn.textContent = state ? 'Disable Edit Mode' : 'Enable Edit Mode';
+      [downloadBtn, addPhotoBtn, heroImgBtn, avatarImgBtn].forEach(b=> b.disabled = !state);
+      document.querySelectorAll('[contenteditable]')
+        .forEach(el=> el.setAttribute('contenteditable', state));
+    }
+    setEditable(false);
+    toggleBtn.addEventListener('click',()=> setEditable(!editing));
+
+    // FILE PICKER helper
+    function pickImage(cb){
+      filePicker.onchange = () => {
+        const file = filePicker.files && filePicker.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = e => cb(e.target.result);
+        reader.readAsDataURL(file);
+        filePicker.value = '';
+      };
+      filePicker.click();
+    }
+
+    // Replace hero/profile
+    heroImgBtn.addEventListener('click',()=> pickImage(src => document.getElementById('heroImg').src = src));
+    avatarImgBtn.addEventListener('click',()=> pickImage(src => document.getElementById('avatarImg').src = src));
+
+    // GALLERY: seed with some placeholders
+    const galleryGrid = document.getElementById('galleryGrid');
+    const tpl = document.getElementById('photoCardTpl');
+    const seedPhotos = [
+      'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1520975922324-8b456906c813?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1513267048331-5611cad62e43?q=80&w=1200&auto=format&fit=crop'
+    ];
+    function addPhoto(src, caption='Caption here'){
+      const node = tpl.content.cloneNode(true);
+      const img = node.querySelector('img');
+      const cap = node.querySelector('figcaption');
+      img.src = src; cap.textContent = caption;
+      // Replace on click (only in edit mode)
+      img.parentElement.addEventListener('click',()=>{
+        if(!editing) return;
+        pickImage(newSrc => img.src = newSrc);
+      });
+      galleryGrid.appendChild(node);
+    }
+    seedPhotos.forEach((p,i)=> addPhoto(p, 'Photo #'+(i+1)));
+
+    addPhotoBtn.addEventListener('click',()=>{
+      pickImage(src => addPhoto(src, 'New photo'));
+    });
+
+    // QR WALL: allow replace QR images on click in edit mode
+    document.querySelectorAll('#qrGrid img').forEach(img =>{
+      img.parentElement.addEventListener('click',()=>{
+        if(!editing) return;
+        pickImage(src => img.src = src);
+      });
+    });
+
+    // DOWNLOAD entire page as HTML
+    function download(filename, text){
+      const a = document.createElement('a');
+      a.setAttribute('href', 'data:text/html;charset=utf-8,' + encodeURIComponent(text));
+      a.setAttribute('download', filename);
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    downloadBtn.addEventListener('click',()=>{
+      const wasEditing = editing; setEditable(false);
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      if(wasEditing) setEditable(true);
+      download('my-gorgeous-personal-site.html', html);
+    });
+  </script>
+</body>
+</html>
